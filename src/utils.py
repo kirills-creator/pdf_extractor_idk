@@ -12,7 +12,7 @@ async def file_size_validate(file: UploadFile) -> None:
     if size > max_size:
         raise HTTPException(
             status_code=status.HTTP_413_CONTENT_TOO_LARGE,
-            detail=errors.FILE_TOO_LARGE,
+            detail=src.errors.FILE_TOO_LARGE,
         )
 
 async def extracting_text(file: UploadFile) -> str:
@@ -24,14 +24,14 @@ async def extracting_text(file: UploadFile) -> str:
             if not text.strip():
                 raise HTTPException(
                     status_code=status.HTTP_422_UNPROCESSABLE_CONTENT,
-                    detail=errors.EMPTY_PDF
+                    detail=src.errors.EMPTY_PDF
                 )
             return text
 
     except Exception:
         raise HTTPException(
             status_code=status.HTTP_415_UNSUPPORTED_MEDIA_TYPE,
-            detail=errors.INVALID_FILE_TYPE
+            detail=src.errors.INVALID_FILE_TYPE
         )
     finally:
         await file.seek(0)

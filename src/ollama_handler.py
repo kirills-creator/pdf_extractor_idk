@@ -26,19 +26,19 @@ async def ask_llm(text: str) -> ResponseType:
         except httpx.TimeoutException:
             raise HTTPException(
                 status_code=status.HTTP_504_GATEWAY_TIMEOUT,
-                detail = errors.TIMEOUT
+                detail = src.errors.TIMEOUT
             )
 
         except httpx.RequestError:
             raise HTTPException(
                 status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
-                detail=errors.LLM_ERROR_OLLAMA_IS_NOT_RUNNING
+                detail=src.errors.LLM_ERROR_OLLAMA_IS_NOT_RUNNING
             )
 
         except httpx.HTTPStatusError:
             raise HTTPException(
                 status_code=status.HTTP_502_BAD_GATEWAY,
-                detail=errors.LLM_ERROR_BAD_GATEWAY
+                detail=src.errors.LLM_ERROR_BAD_GATEWAY
             )
 
     try:
@@ -46,7 +46,7 @@ async def ask_llm(text: str) -> ResponseType:
     except ValueError:
         raise HTTPException(
             status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
-            detail=errors.MAKING_JSON_ERROR
+            detail=src.errors.MAKING_JSON_ERROR
         )
 
     try:
@@ -54,7 +54,7 @@ async def ask_llm(text: str) -> ResponseType:
     except json.JSONDecodeError:
         raise HTTPException(
             status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
-            detail = errors.LLM_RESPONSE_JSON_ERROR
+            detail = src.errors.LLM_RESPONSE_JSON_ERROR
         )
 
 
@@ -64,6 +64,6 @@ async def ask_llm(text: str) -> ResponseType:
     except ValidationError:
         raise HTTPException(
             status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
-            detail=errors.LLM_ERROR_INCORRECT_OUTPUT
+            detail=src.errors.LLM_ERROR_INCORRECT_OUTPUT
         )
 
