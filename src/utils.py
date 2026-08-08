@@ -1,8 +1,7 @@
-#добавим здесь функции валидации для загрузки файла
 import pdfplumber
 from fastapi import HTTPException, UploadFile, status
-from config import settings
-import errors
+from src.config import settings
+import src.errors
 async def file_size_validate(file: UploadFile) -> None:
     file.file.seek(0,2)
     size = file.file.tell()

@@ -1,5 +1,5 @@
-
-FILE_TOO_LARGE = "Максимальный размер файла =  "
+from src.config import settings
+FILE_TOO_LARGE = f"Максимальный размер файла = {settings.max_pdf_size_mb}"
 INVALID_FILE_TYPE = "Поддерживается только PDF"
 EMPTY_PDF = "PDF-файл не содержит текст"
 LLM_ERROR_INCORRECT_OUTPUT = "Модель ошиблась при оформлении ответа"

@@ -1,8 +1,8 @@
 import httpx
-from config import settings
-from models import ResponseType
+from src.config import settings
+from src.models import ResponseType
 from fastapi import HTTPException, status
-import errors
+import src.errors
 import json
 from pydantic import ValidationError
 
@@ -15,7 +15,7 @@ async def ask_llm(text: str) -> ResponseType:
                 json={
                     "model": settings.model,
                     "prompt": f'''Extract important information from resume with format. 
-                    For data not found, use null: 
+                    For data not found, use null. Give FULL structured data: 
                     {text}''',
                     "stream": False,
                     "format": ResponseType.model_json_schema()
