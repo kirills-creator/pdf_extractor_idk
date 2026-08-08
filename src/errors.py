@@ -1,0 +1,11 @@
+
+FILE_TOO_LARGE = "Максимальный размер файла =  "
+INVALID_FILE_TYPE = "Поддерживается только PDF"
+EMPTY_PDF = "PDF-файл не содержит текст"
+LLM_ERROR_INCORRECT_OUTPUT = "Модель ошиблась при оформлении ответа"
+LLM_ERROR_OLLAMA_IS_NOT_RUNNING = "Ошибка при обращении к запрашиваемому адресу"
+SUCCES = "Обработка прошла успешно"
+LLM_ERROR_BAD_GATEWAY = "Проблемы на стороне сервера OLLAMA"
+LLM_RESPONSE_JSON_ERROR = "Не получилось превратить результат в json"
+TIMEOUT = "OLLAMA отвечает слишком долго"
+MAKING_JSON_ERROR = "Из ответа нейросети не получается сделать json"

@@ -1,0 +1,69 @@
+import httpx
+from config import settings
+from models import ResponseType
+from fastapi import HTTPException, status
+import errors
+import json
+from pydantic import ValidationError
+
+
+async def ask_llm(text: str) -> ResponseType:
+    async with httpx.AsyncClient(timeout=300) as client:
+        try:
+            response = await client.post(
+                url=f"{settings.ollama_url}/api/generate",
+                json={
+                    "model": settings.model,
+                    "prompt": f'''Extract important information from resume with format. 
+                    For data not found, use null: 
+                    {text}''',
+                    "stream": False,
+                    "format": ResponseType.model_json_schema()
+                }
+            )
+            response.raise_for_status()
+
+        except httpx.TimeoutException:
+            raise HTTPException(
+                status_code=status.HTTP_504_GATEWAY_TIMEOUT,
+                detail = errors.TIMEOUT
+            )
+
+        except httpx.RequestError:
+            raise HTTPException(
+                status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
+                detail=errors.LLM_ERROR_OLLAMA_IS_NOT_RUNNING
+            )
+
+        except httpx.HTTPStatusError:
+            raise HTTPException(
+                status_code=status.HTTP_502_BAD_GATEWAY,
+                detail=errors.LLM_ERROR_BAD_GATEWAY
+            )
+
+    try:
+        data = response.json()
+    except ValueError:
+        raise HTTPException(
+            status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
+            detail=errors.MAKING_JSON_ERROR
+        )
+
+    try:
+        result = json.loads(data["response"])
+    except json.JSONDecodeError:
+        raise HTTPException(
+            status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
+            detail = errors.LLM_RESPONSE_JSON_ERROR
+        )
+
+
+    try:
+        validated = ResponseType.model_validate(result)
+        return validated
+    except ValidationError:
+        raise HTTPException(
+            status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
+            detail=errors.LLM_ERROR_INCORRECT_OUTPUT
+        )
+
