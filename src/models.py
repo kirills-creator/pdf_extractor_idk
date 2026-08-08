@@ -2,11 +2,11 @@ from pydantic import BaseModel, EmailStr, Field
 from typing import Optional
 
 class ResponseType(BaseModel):
-    education: str = Field(max_length=60)
+    education: Optional[str] = Field(default = None, max_length=600)
     skills: Optional[str] = Field(default = None, max_length = 400)
     experience: Optional[list[str]] = Field(default = None, max_length=300)
-    wanted_position: str = Field(max_length=100)
-    special: str = Field(max_length=300)
+    wanted_position: Optional[str] = Field(default = None, max_length=100)
+    special: Optional[str] = Field(default = None, max_length=300)
 
 
 

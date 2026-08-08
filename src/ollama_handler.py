@@ -14,8 +14,19 @@ async def ask_llm(text: str) -> ResponseType:
                 url=f"{settings.ollama_url}/api/generate",
                 json={
                     "model": settings.model,
-                    "prompt": f'''Extract important information from resume with format. 
-                    For data not found, use null. Give FULL structured data: 
+                    "prompt": f'''Extract the following fields from this resume:
+
+1. education — all education, degrees, certifications and training
+2. skills — all explicitly listed skills
+3. experience — all work experience, including job titles, dates and responsibilities
+4. wanted_position — target/current professional position
+5. special — other relevant professional information
+
+Do not invent information.
+If a field is not present, return null.
+
+Resume:
+: 
                     {text}''',
                     "stream": False,
                     "format": ResponseType.model_json_schema()
